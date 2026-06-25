@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TAP Insights — Dashboard Branding & Affiliate</title>
+<style>
+  :root{
+    --bg:#f5f7f5; --card:#ffffff; --ink:#13241c; --muted:#5b6b62;
+    --line:#e3e9e4; --brand:#0f6e56; --brand-soft:#e1f5ee; --gold:#b8860b; --gold-soft:#fbf0d6;
+    --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px 18px 60px}
+  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .logo{width:42px;height:42px;border-radius:12px;background:var(--brand);color:#fff;display:flex;
+        align-items:center;justify-content:center;font-weight:700;font-size:18px}
+  h1{font-size:20px;margin:0;font-weight:700}
+  .sub{font-size:13px;color:var(--muted);margin:0}
+  .demo{margin-left:auto;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:600;
+        padding:6px 12px;border-radius:999px;border:1px solid #efdcae}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+  nav a{font-size:13px;text-decoration:none;color:var(--muted);background:var(--card);border:1px solid var(--line);
+        padding:8px 14px;border-radius:999px}
+  nav a:hover{color:var(--brand);border-color:var(--brand)}
+  .grid{display:grid;gap:14px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .kpi .lbl{font-size:12.5px;color:var(--muted);margin:0 0 6px;display:flex;align-items:center;gap:6px}
+  .kpi .val{font-size:26px;font-weight:700;margin:0}
+  .kpi .dot{width:8px;height:8px;border-radius:50%}
+  section{margin-top:30px}
+  h2{font-size:16px;margin:0 0 4px;font-weight:700}
+  .desc{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .cols{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .acct{display:flex;justify-content:space-between;gap:10px}
+  .acct .n{font-weight:600;font-size:14px}
+  .acct .stats{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap}
+  .acct .stats div{font-size:12px;color:var(--muted)}
+  .acct .stats b{display:block;font-size:16px;color:var(--ink);font-weight:700}
+  .toolbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  select{font-size:13px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .chartbox{position:relative;height:280px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:600;
+        padding:3px 9px;border-radius:999px}
+  .pill.gold{background:var(--gold-soft);color:var(--gold)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px}
+  .chip b{color:var(--brand)}
+  .up{color:var(--brand);font-weight:600}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .accent-gold{border-top:3px solid var(--gold)}
+  @media(max-width:520px){.acct{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">AK</div>
+    <div>
+      <h1>TAP Insights</h1>
+      <p class="sub">Dashboard Branding &amp; Affiliate Keranjang Kuning — Al-Kahfi</p>
+    </div>
+    <span class="demo">Mode Demo · data contoh</span>
+  </header>
+
+  <nav>
+    <a href="#ringkasan">Ringkasan</a>
+    <a href="#branding">Akun Branding</a>
+    <a href="#shop">Keranjang Kuning</a>
+    <a href="#kompetitor">Kompetitor &amp; Tren</a>
+  </nav>
+
+  <section id="ringkasan" style="margin-top:0">
+    <div class="grid kpis">
+      <div class="kpi"><p class="lbl"><span class="dot" style="background:var(--brand)"></span>Total Follower (branding)</p><p class="val" id="k-foll">—</p></div>
+      <div class="kpi"><p class="lbl"><span class="dot" style="background:var(--gold)"></span>GMV Keranjang Kuning</p><p class="val" id="k-gmv">—</p></div>
+      <div class="kpi"><p class="lbl"><span class="dot" style="background:var(--gold)"></span>Estimasi Komisi</p><p class="val" id="k-komisi">—</p></div>
+      <div class="kpi"><p class="lbl"><span class="dot" style="background:var(--brand)"></span>Total Order</p><p class="val" id="k-order">—</p></div>
+    </div>
+  </section>
+
+  <section id="branding">
+    <h2>Akun Branding</h2>
+    <p class="desc">Performa akun konten: follower, total like, dan metrik tiap video.</p>
+    <div class="grid cols" id="acct-cards" style="margin-bottom:14px"></div>
+    <div class="card">
+      <div class="toolbar">
+        <strong style="font-size:14px">Performa video</strong>
+        <select id="acct-select"></select>
+      </div>
+      <div class="chartbox"><canvas id="vidChart" role="img" aria-label="Grafik views per video"></canvas></div>
+      <table style="margin-top:14px">
+        <thead><tr><th>Video</th><th class="num">Views</th><th class="num">Like</th><th class="num">Komen</th><th class="num">Share</th><th class="num">Eng.</th></tr></thead>
+        <tbody id="vid-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="shop">
+    <h2>Keranjang Kuning <span class="pill gold">affiliate</span></h2>
+    <p class="desc">Penjualan affiliate: tren GMV, produk terlaris, dan creator penyumbang terbesar.</p>
+    <div class="card accent-gold" style="margin-bottom:14px">
+      <strong style="font-size:14px">Tren GMV 30 hari terakhir</strong>
+      <div class="chartbox" style="margin-top:10px"><canvas id="gmvChart" role="img" aria-label="Grafik tren GMV harian 30 hari"></canvas></div>
+    </div>
+    <div class="grid cols">
+      <div class="card">
+        <strong style="font-size:14px">Produk terlaris</strong>
+        <table style="margin-top:10px">
+          <thead><tr><th>Produk</th><th class="num">Terjual</th><th class="num">GMV</th><th class="num">Komisi</th></tr></thead>
+          <tbody id="prod-rows"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px">Creator teratas</strong>
+        <table style="margin-top:10px">
+          <thead><tr><th>Creator</th><th class="num">Order</th><th class="num">GMV</th><th class="num">Komisi</th></tr></thead>
+          <tbody id="creator-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="kompetitor">
+    <h2>Kompetitor &amp; Tren</h2>
+    <p class="desc">Bandingkan akun lain dan lihat topik yang sedang naik untuk ide konten.</p>
+    <div class="grid cols">
+      <div class="card">
+        <strong style="font-size:14px">Akun kompetitor</strong>
+        <table style="margin-top:10px">
+          <thead><tr><th>Akun</th><th>Follower</th><th class="num">Eng.</th><th class="num">Growth 30h</th></tr></thead>
+          <tbody id="comp-rows"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px">Sedang naik</strong>
+        <div class="chips" id="trend-chips" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong style="color:var(--ink)">Ini mode demo (data contoh).</strong>
+    Untuk menampilkan data TikTok asli, hubungkan API TikTok Display (branding) dan
+    TikTok Shop Affiliate (keranjang kuning) lewat fungsi backend. Panduan ada di file README.
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const rp = n => "Rp " + Math.round(n).toLocaleString("id-ID");
+const rb = n => n >= 1e9 ? "Rp " + (n/1e9).toFixed(1) + " M" : n >= 1e6 ? "Rp " + (n/1e6).toFixed(1) + " jt" : rp(n);
+const nf = n => Math.round(n).toLocaleString("id-ID");
+
+const accounts = {
+  "alkahfi.official": {name:"Al-Kahfi Official", followers:48230, likes:1024500, videos:312,
+    vids:[
+      {t:"3 Adab sebelum tidur", d:"22 Jun", v:184300,l:21400,c:980,s:3120},
+      {t:"POV: nemu masjid sebagus ini", d:"20 Jun", v:92100,l:8700,c:410,s:1240},
+      {t:"Doa biar rezeki lancar", d:"18 Jun", v:256800,l:33500,c:1520,s:8900}]},
+  "alkahfi.daily": {name:"Al-Kahfi Daily", followers:15820, likes:286300, videos:198,
+    vids:[
+      {t:"Reminder: sedekah subuh", d:"23 Jun", v:41200,l:5200,c:230,s:760},
+      {t:"Sabar itu ada batasnya?", d:"21 Jun", v:28700,l:3100,c:145,s:420}]}
+};
+const shop = {gmv:184500000, orders:2140, items:3310, commission:18450000};
+const products = [
+  ["Gamis Premium Adem Wanita",612,48960000,6854400],
+  ["Kurma Ajwa 500gr Original",540,32400000,3888000],
+  ["Madu Hutan Murni 250ml",430,25800000,3096000],
+  ["Sajadah Travel Lipat",388,15520000,2328000],
+  ["Parfum Non-Alkohol 35ml",355,12780000,1917000]];
+const creators = [
+  ["@alkahfi.shop1",720,61200000,7956000],
+  ["@alkahfi.shop2",540,43200000,5184000],
+  ["@mitra.creatorA",410,35260000,3878600],
+  ["@mitra.creatorB",290,24650000,2711500],
+  ["@mitra.creatorC",180,14900000,1639000]];
+const competitors = [
+  ["@kompetitor.hijrah","100K–250K","7,2%","+6,1%"],
+  ["@kajian.viral","250K–500K","5,4%","+3,8%"],
+  ["@muslimah.daily","50K–100K","8,9%","+9,4%"]];
+const trends = [["#doaharian","12.450 video"],["#ootdgamis","9.870 video"],["#reminderislami","7.600 video"],["#kurma","4.300 video"]];
+
+let totalFoll = 0; Object.values(accounts).forEach(a => totalFoll += a.followers);
+document.getElementById("k-foll").textContent = nf(totalFoll);
+document.getElementById("k-gmv").textContent = rb(shop.gmv);
+document.getElementById("k-komisi").textContent = rb(shop.commission);
+document.getElementById("k-order").textContent = nf(shop.orders);
+
+const cardWrap = document.getElementById("acct-cards");
+const sel = document.getElementById("acct-select");
+Object.entries(accounts).forEach(([id,a]) => {
+  cardWrap.insertAdjacentHTML("beforeend",
+    `<div class="card acct"><div><div class="n">${a.name}</div><span class="pill">@${id}</span>
+     <div class="stats"><div>Follower<b>${nf(a.followers)}</b></div><div>Total like<b>${nf(a.likes)}</b></div><div>Video<b>${nf(a.videos)}</b></div></div></div></div>`);
+  sel.insertAdjacentHTML("beforeend", `<option value="${id}">${a.name}</option>`);
+});
+
+let vidChart;
+function renderBranding(id){
+  const a = accounts[id];
+  const rows = document.getElementById("vid-rows");
+  rows.innerHTML = "";
+  a.vids.forEach(v => {
+    const er = ((v.l+v.c+v.s)/v.v*100).toFixed(1);
+    rows.insertAdjacentHTML("beforeend",
+      `<tr><td>${v.t} <span style="color:var(--muted)">· ${v.d}</span></td>
+       <td class="num">${nf(v.v)}</td><td class="num">${nf(v.l)}</td><td class="num">${nf(v.c)}</td><td class="num">${nf(v.s)}</td>
+       <td class="num"><span class="pill">${er}%</span></td></tr>`);
+  });
+  const labels = a.vids.map(v => v.t.length>16 ? v.t.slice(0,16)+"…" : v.t);
+  const data = a.vids.map(v => v.v);
+  if(vidChart) vidChart.destroy();
+  vidChart = new Chart(document.getElementById("vidChart"), {
+    type:"bar",
+    data:{labels, datasets:[{label:"Views", data, backgroundColor:"#0f6e56", borderRadius:6}]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+      scales:{y:{ticks:{callback:v=>v>=1000?(v/1000)+"k":v}}}}
+  });
+}
+sel.addEventListener("change", e => renderBranding(e.target.value));
+renderBranding("alkahfi.official");
+
+const days=[], gmvSeries=[]; let base=4200000;
+for(let i=29;i>=0;i--){ const d=new Date(2026,5,25-i); days.push(d.getDate()+"/"+(d.getMonth()+1));
+  base += (Math.sin(i/3)*300000) + 90000 + (i%7===0?900000:0); gmvSeries.push(Math.max(2500000, Math.round(base))); }
+new Chart(document.getElementById("gmvChart"), {
+  type:"line",
+  data:{labels:days, datasets:[{label:"GMV", data:gmvSeries, borderColor:"#b8860b", backgroundColor:"rgba(184,134,11,.12)",
+    fill:true, tension:.35, pointRadius:0, borderWidth:2}]},
+  options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},
+    tooltip:{callbacks:{label:c=>rp(c.parsed.y)}}},
+    scales:{y:{ticks:{callback:v=>(v/1e6)+" jt"}}, x:{ticks:{maxTicksLimit:8}}}}
+});
+
+const pr=document.getElementById("prod-rows");
+products.forEach(p=>pr.insertAdjacentHTML("beforeend",`<tr><td>${p[0]}</td><td class="num">${nf(p[1])}</td><td class="num">${rb(p[2])}</td><td class="num">${rb(p[3])}</td></tr>`));
+const cr=document.getElementById("creator-rows");
+creators.forEach(c=>cr.insertAdjacentHTML("beforeend",`<tr><td>${c[0]}</td><td class="num">${nf(c[1])}</td><td class="num">${rb(c[2])}</td><td class="num">${rb(c[3])}</td></tr>`));
+const cmp=document.getElementById("comp-rows");
+competitors.forEach(c=>cmp.insertAdjacentHTML("beforeend",`<tr><td>${c[0]}</td><td>${c[1]}</td><td class="num">${c[2]}</td><td class="num up">${c[3]}</td></tr>`));
+const tc=document.getElementById("trend-chips");
+trends.forEach(t=>tc.insertAdjacentHTML("beforeend",`<span class="chip"><b>${t[0]}</b> · ${t[1]}</span>`));
+</script>
+</body>
+</html>
